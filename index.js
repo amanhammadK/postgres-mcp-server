@@ -1,35 +1,25 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { z } from "zod";
-import pg from 'pg';
-const { Client } = pg;
-
-const server = new McpServer({
-  name: "postgres-mcp-server",
-  version: "0.1.0"
-});
-
-server.tool("query_db", 
-  "Execute a read-only query on the Postgres database",
-  {
-    query: z.string().describe("SQL query string")
-  },
-  async ({ query }) => {
-    return {
-      content: [
-        {
-          type: "text",
-          text: `Executed query: ${query}. (Mock response)`
-        }
-      ]
-    };
-  }
-);
+import { setupServer } from "./src/mcpServer.js";
+import { initPool } from "./src/db.js";
 
 async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.log("Postgres MCP Server running on stdio");
+    // If PG environment variables aren't set, it uses localhost defaults.
+    // Ensure PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE are configured in environment.
+    initPool();
+
+    const server = setupServer();
+    const transport = new StdioServerTransport();
+
+    try {
+        await server.connect(transport);
+        console.error("Postgres MCP Server running on stdio");
+    } catch (err) {
+        console.error("Fatal error starting server:", err);
+        process.exit(1);
+    }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+    console.error("Unhandled error:", err);
+    process.exit(1);
+});
