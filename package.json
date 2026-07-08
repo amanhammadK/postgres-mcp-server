@@ -1,24 +1,24 @@
 {
-  "name": "postgres-mcp-server",
-  "version": "0.1.0",
-  "description": "MCP Server for querying Postgres databases",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "lint": "eslint src/ index.js",
-    "format": "prettier --write \"src/**/*.js\" \"*.js\""
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "latest",
-    "pg": "^8.11.3",
-    "zod": "^3.23.8"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.6.0",
-    "jest": "^30.4.2",
-    "pg-mem": "^3.0.14",
-    "prettier": "^3.9.4"
-  }
+    "name": "postgres-mcp-server",
+    "version": "0.1.0",
+    "description": "MCP Server for querying Postgres databases",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+        "lint": "eslint src/ index.js",
+        "format": "prettier --write \"src/**/*.js\" \"*.js\""
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "latest",
+        "pg": "^8.11.3",
+        "zod": "^3.23.8"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.6.0",
+        "jest": "^30.4.2",
+        "pg-mem": "^3.0.14",
+        "prettier": "^3.9.4"
+    }
 }
