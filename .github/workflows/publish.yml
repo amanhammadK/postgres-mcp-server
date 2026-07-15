@@ -1,0 +1,13 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: amanhammadK/nxm-ci-templates/.github/workflows/publish-secure.yml@main
+    with:
+      image_name: postgres-mcp-server
+    secrets: inherit

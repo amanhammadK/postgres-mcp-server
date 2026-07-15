@@ -1,14 +1,13 @@
-FROM node:20-alpine AS builder
+FROM node:20-alpine AS build
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY tsconfig.json ./
-COPY src/ ./src/
-RUN npm run build
+COPY package.json package-lock.json ./
+RUN npm ci --only=production
 
-FROM node:20-alpine
+FROM node:20-alpine AS release
 WORKDIR /app
-COPY --from=builder /app/package*.json ./
-RUN npm install --production
-COPY --from=builder /app/dist ./dist
-CMD ["npm", "start"]
+RUN addgroup -S nxm && adduser -S nxm -G nxm
+COPY --from=build /app/node_modules ./node_modules
+COPY . .
+USER nxm
+ENV NODE_ENV=production
+CMD ["node", "index.js"]

@@ -1,16 +1,20 @@
 {
     "name": "postgres-mcp-server",
-    "version": "0.1.0",
-    "description": "MCP Server for querying Postgres databases",
+    "version": "2.0.0",
+    "description": "AI-powered Postgres database agent. Analyzes schemas for issues, generates SQL from natural language, and explains query plans with index suggestions using LLMs.",
     "main": "index.js",
     "type": "module",
     "scripts": {
+        "start": "node index.js",
         "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
         "lint": "eslint src/ index.js",
         "format": "prettier --write \"src/**/*.js\" \"*.js\""
     },
+    "keywords": ["postgres", "database", "sql", "schema-analysis", "mcp", "ai-agent"],
+    "license": "MIT",
     "dependencies": {
         "@modelcontextprotocol/sdk": "latest",
+        "openai": "^4.73.0",
         "pg": "^8.11.3",
         "zod": "^3.23.8"
     },
@@ -18,7 +22,6 @@
         "@eslint/js": "^10.0.1",
         "eslint": "^10.6.0",
         "jest": "^30.4.2",
-        "pg-mem": "^3.0.14",
         "prettier": "^3.9.4"
     }
 }

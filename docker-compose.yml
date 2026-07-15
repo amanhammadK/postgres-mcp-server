@@ -1,8 +1,0 @@
-version: "3.8"
-services:
-    postgres-mcp-server:
-        build: .
-        ports:
-            - "8018:8018"
-        environment:
-            - NODE_ENV=production

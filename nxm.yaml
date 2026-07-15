@@ -1,0 +1,46 @@
+schema_version: "3.0"
+id: "nxm.mcp.postgres"
+name: "Postgres Database Agent"
+version: "2.0.0"
+type: "mcp"
+description: "AI-powered Postgres database MCP server. Analyzes schemas for design issues and missing indexes, generates SQL queries from natural language, and explains query plans with index optimization suggestions."
+
+marketplace:
+  enabled: true
+  pricing:
+    currency: "USDC"
+    amount: 49.00
+    model: "one-time"
+  tags:
+    - "postgres"
+    - "database"
+    - "sql"
+    - "schema-analysis"
+    - "ai-agent"
+    - "mcp"
+  min_reputation_tier: 1
+
+runtime:
+  language: "node"
+  version: ">=20"
+  entrypoint: "node index.js"
+  port: 3100
+  docker:
+    file: "./Dockerfile"
+  resources:
+    cpu: "500m"
+    memory: "256Mi"
+
+dependencies:
+  sdk:
+    name: "@nxm/sdk"
+    version: "^1.0.0"
+  external_apis:
+    - name: "openai-compatible"
+      optional: false
+
+security:
+  vault_policies:
+    - "nxm-agent-base"
+  entitlements:
+    - "network:outbound"

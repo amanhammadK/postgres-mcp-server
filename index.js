@@ -1,12 +1,7 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { setupServer } from "./src/mcpServer.js";
-import { initPool } from "./src/db.js";
 
 async function main() {
-    // If PG environment variables aren't set, it uses localhost defaults.
-    // Ensure PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE are configured in environment.
-    initPool();
-
     const server = setupServer();
     const transport = new StdioServerTransport();
 
