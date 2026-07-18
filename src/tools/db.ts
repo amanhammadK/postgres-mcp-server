@@ -1,0 +1,8 @@
+import {Pool}from"pg";
+let pool:Pool;
+function getPool():Pool{if(!pool){pool=new Pool({connectionString:process.env.DATABASE_URL||process.env.PG_CONNECTION_STRING,ssl:process.env.PG_SSL==="true"?{rejectUnauthorized:false}:false,max:10})}return pool}
+export async function query(sql:string,params:any[]=[]){const p=getPool();const r=await p.query(sql,params);return{rows:r.rows,rowCount:r.rowCount,fields:r.fields?.map((f:any)=>({name:f.name,dataType:f.dataTypeID}))}}
+export async function listTables(schema="public"){const r=await query("SELECT table_name,table_type FROM information_schema.tables WHERE table_schema=$1 ORDER BY table_name",[schema]);return r.rows}
+export async function describeTable(table:string,schema="public"){const r=await query("SELECT column_name,data_type,is_nullable,column_default,character_maximum_length FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position",[schema,table]);return r.rows}
+export async function getSchema(schema="public"){const tables=await listTables(schema);const result=[];for(const t of tables){const cols=await describeTable(t.table_name,schema);result.push({table:t.table_name,type:t.table_type,columns:cols})}return result}
+export async function testConnection(){const r=await query("SELECT NOW() as current_time, version()");return{connected:true,serverTime:r.rows[0].current_time,version:r.rows[0].version}}
