@@ -1,8 +1,6 @@
-import OpenAI from "openai";
-
 let client = null;
 
-export function getLLMClient() {
+export async function getLLMClient() {
     if (client) return client;
 
     const baseURL = process.env.LLM_BASE_URL || "https://api.openai.com/v1";
@@ -15,6 +13,7 @@ export function getLLMClient() {
         );
     }
 
+    const { default: OpenAI } = await import("openai");
     client = new OpenAI({ baseURL, apiKey });
     return client;
 }

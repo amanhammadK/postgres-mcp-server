@@ -1,19 +1,23 @@
 schema_version: "3.0"
 id: "nxm.mcp.postgres-mcp-server"
-name: "Postgres Mcp Server"
-version: "2.0.0"
+name: "Database Performance Advisor"
+version: "3.0.0"
 type: "mcp"
-description: "Production-ready mcp for the NxM Marketplace."
+description: "PostgreSQL performance intelligence: EXPLAIN parsing, index advisor, latency profiling, schema health audits, and migration risk assessment."
 
 marketplace:
   enabled: true
   pricing:
     currency: "USDC"
-    amount: 0.00
-    model: "free"
+    amount: 79.00
+    model: "one-time"
   tags:
     - "mcp"
-    - "nxm"
+    - "database"
+    - "performance"
+    - "postgres"
+    - "indexing"
+    - "query-optimization"
   min_reputation_tier: 1
 
 runtime:

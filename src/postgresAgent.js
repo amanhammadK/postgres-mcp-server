@@ -1,7 +1,7 @@
 import { getLLMClient, getModel } from "./llm.js";
 
 export async function analyzeSchema({ schemaSql, databaseSize }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const response = await client.chat.completions.create({
@@ -40,7 +40,7 @@ export async function analyzeSchema({ schemaSql, databaseSize }) {
 }
 
 export async function generateQuery({ naturalLanguage, schemaContext, dialect }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const systemPrompt = `You are a senior SQL query engineer. Convert natural language descriptions into SQL queries. Return a JSON object with:
@@ -82,7 +82,7 @@ export async function generateQuery({ naturalLanguage, schemaContext, dialect })
 }
 
 export async function explainQuery({ query, dialect, schemaContext }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const systemPrompt = `You are a database performance expert specializing in PostgreSQL query optimization. Analyze the SQL query and return a JSON object with:
@@ -121,7 +121,7 @@ export async function explainQuery({ query, dialect, schemaContext }) {
 }
 
 export async function optimizeQuery({ query, databaseType, tableSchemas, executionPlan }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const systemPrompt = `You are a senior database performance engineer. Analyze the SQL query for optimization opportunities and return a JSON object with:
@@ -167,7 +167,7 @@ export async function optimizeQuery({ query, databaseType, tableSchemas, executi
 }
 
 export async function analyzeQueryPatterns({ queryLogs }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const systemPrompt = `You are a database performance analyst. Analyze the provided query logs and return a JSON object with:
@@ -202,7 +202,7 @@ export async function analyzeQueryPatterns({ queryLogs }) {
 }
 
 export async function analyzeDataQuality({ schemaSql, sampleQueries, connectionInfo }) {
-  const client = getLLMClient();
+  const client = await getLLMClient();
   const model = getModel();
 
   const systemPrompt = `You are a data quality expert. Analyze the database schema and sample queries to identify data quality issues. Return a JSON object with:
