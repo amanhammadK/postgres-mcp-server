@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postgres-mcp-server"
+version = "0.1.0"
+description = "Read-safe SQLite/PostgreSQL introspection and query-plan MCP server with static DDL/DML firewall, row caps, and PII column masking"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Aman Hammad", email = "amanhammadk@gmail.com"},
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "postgresql",
+    "sqlite",
+    "sql",
+    "security",
+    "database",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+postgres-mcp-server = "pg_mcp_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amanhammadK/postgres-mcp-server"
+Repository = "https://github.com/amanhammadK/postgres-mcp-server"
+Issues = "https://github.com/amanhammadK/postgres-mcp-server/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
